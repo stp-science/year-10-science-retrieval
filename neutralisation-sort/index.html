@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sort everyday chemistry situations by the evidence you need. A short Year 10 neutralisation activity.">
+<title>Evidence Sort | Everyday Neutralisation</title>
+<style>
+:root{color-scheme:dark;--ink:#f5faf7;--muted:#bdcfcc;--dark:#101922;--panel:#182833;--line:#46616a;--mint:#a9f4bf;--lime:#e0f68e;--pink:#f9a9b1;--blue:#b4e5f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 89% -22%,#244344 0,transparent 60%),var(--dark);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;min-height:100svh}
+header,main,footer{max-width:58rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+header{padding-block:clamp(1.65rem,5vw,3.3rem) 1.3rem}
+.kicker,.chip{font-size:.78rem;letter-spacing:.11em;font-weight:750;text-transform:uppercase;color:var(--mint)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.2rem,7.7vw,4.65rem);letter-spacing:-.065em;line-height:1}
+h2{font-size:clamp(1.55rem,4vw,2.45rem);letter-spacing:-.035em;line-height:1.14;margin:.4rem 0 .58rem}
+header p{max-width:50ch;color:var(--muted);margin-top:.75rem}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:1.2rem;overflow:hidden;padding:clamp(1rem,4vw,2rem)}
+.top{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;margin-bottom:.45rem}
+progress{display:block;width:100%;height:.45rem;border:0;border-radius:100px;overflow:hidden;accent-color:var(--mint);margin-bottom:1.4rem}
+progress::-webkit-progress-bar{background:#2d444c}progress::-webkit-progress-value{background:var(--mint)}progress::-moz-progress-bar{background:var(--mint)}
+.lead{max-width:65ch;font-size:clamp(1rem,2.4vw,1.18rem)}
+.prompt{font-weight:750;color:var(--lime);margin-top:.58rem}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.25rem}
+button{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);background:#213643;border-radius:.7rem;padding:.72rem .9rem;min-height:3.3rem}
+button:hover:not(:disabled){border-color:var(--mint);background:#294652}
+button strong{font-size:1rem;line-height:1.2;display:block}
+button span{font-size:.83rem;color:var(--muted);display:block;line-height:1.35;margin-top:.3rem}
+button[aria-pressed=true]{border:2px solid var(--blue);padding:calc(.72rem - 1px) calc(.9rem - 1px)}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+#feedback:not(:empty){padding:.82rem 1rem;margin-top:1rem;border-radius:.55rem;background:#0f2027;border-left:4px solid var(--blue)}
+#feedback.good{border-left-color:var(--mint)}#feedback.fix{border-left-color:var(--pink)}
+#feedback strong{display:block;color:var(--ink)}
+#feedback p{color:var(--muted)}
+.actions{margin-top:1rem}
+.primary{color:#10231a;background:var(--mint);font-weight:800;border-color:transparent;text-align:center}
+.primary:hover:not(:disabled){background:var(--lime);color:#101922}
+.extension{margin-top:1rem;padding:.95rem;background:#0f2027;border-radius:.6rem}
+.extension p{margin:.45rem 0}.extension summary,footer summary{cursor:pointer;font-weight:700}
+footer{color:var(--muted);font-size:.85rem;padding-block:1.35rem 2.4rem}
+footer ul{padding-left:1.2rem}a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:40rem){.choices{grid-template-columns:1fr}.choices button{min-height:3rem}.panel{border-radius:.9rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Year 10 Science / LF6</div>
+<h1>Evidence Sort</h1>
+<p>Everyday neutralisation: read each case and sort it by the evidence you’d use. Pick a category to see the reasoning.</p>
+</header>
+<main>
+<section class="panel" aria-label="Neutralisation sorting activity">
+<div class="top"><span id="step">Case 1</span><span id="score">0 correct</span></div>
+<progress id="progress" max="8" value="0" aria-label="Cases answered"></progress>
+<div id="case">
+<div id="chip" class="chip"></div>
+<h2 id="title" tabindex="-1"></h2>
+<p id="scenario" class="lead"></p>
+<p id="prompt" class="prompt"></p>
+</div>
+<div class="choices" id="choices" role="group" aria-label="Sort into one category">
+<button type="button" data-sort="gas" aria-pressed="false"><strong>Test the gas</strong><span>Identify which gas is present.</span></button>
+<button type="button" data-sort="ph" aria-pressed="false"><strong>Measure the pH</strong><span>Check acidity or a target pH.</span></button>
+<button type="button" data-sort="limit" aria-pressed="false"><strong>Challenge the claim</strong><span>Explain what the evidence cannot prove.</span></button>
+</div>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="actions">
+<button id="next" class="primary" type="button" hidden>Next case</button>
+<button id="replay" class="primary" type="button" hidden>Shuffle and play again</button>
+</div>
+<div id="extension" class="extension" hidden>
+<p><strong>Transfer challenge:</strong> Two tablets make an acidic solution less acidic. One fizzes and one doesn’t. What could explain the difference? What reading would let you compare their effect?</p>
+<details><summary>Check your reasoning</summary><p>The fizzing tablet could contain carbonate, which releases carbon dioxide with acid. A hydroxide-based tablet can neutralise acid without making a gas. Compare the pH change using the same starting acid and a fair amount of each tablet. Fizzing alone does not tell you which changes the pH more.</p></details>
+</div>
+<noscript>This activity needs JavaScript enabled to sort the cases.</noscript>
+</section>
+</main>
+<footer><details><summary>Teacher notes and sources</summary>
+<p>These are classroom scenarios, not instructions for treating soil, water or health conditions. Ask pupils to justify one placement aloud before checking the feedback.</p>
+<ul>
+<li><a href="https://edu.rsc.org/concentration-of-solutions-and-titration/using-indigestion-tablets-to-neutralise-an-acid-14-18-years/698.article">Royal Society of Chemistry: antacids and neutralisation</a></li>
+<li><a href="https://edu.rsc.org/experiments/neutralising-an-acidic-solution/1756.article">Royal Society of Chemistry: comparing carbonate and hydroxide</a></li>
+<li><a href="https://teara.govt.nz/en/soils-and-regional-land-use/page-2">Te Ara: New Zealand soils and land use</a></li>
+<li><a href="https://subsite2.waikatoregion.govt.nz/environment/land-and-soil/managing-acid-sulfate-soils/">Waikato Regional Council: testing and treating acidic water</a></li>
+</ul></details></footer>
+<script>
+'use strict';
+const labels = {gas:'Test the gas', ph:'Measure the pH', limit:'Challenge the claim'};
+const cases = [
+ {tag:'Antacid test', title:'The fizzing tablet', text:'A tablet containing calcium carbonate fizzes in a model of stomach acid. A group collects some of the bubbles.', prompt:'What is the best way to identify what’s in the bubbles?', sort:'gas', why:'A positive limewater test supports carbon dioxide being present. Carbonate plus acid makes a salt, water and carbon dioxide. Bubbles alone only show that a gas is being released.'},
+ {tag:'School garden', title:'Did the lime work?', text:'A gardener adds agricultural lime to help raise the pH of acidic soil. There’s no obvious change to the look of the soil.', prompt:'What evidence would show whether the soil is less acidic?', sort:'ph', why:'Compare soil pH before and after, using the same sampling method. A higher pH shows the soil is less acidic. The target depends on what you’re growing; it need not be pH 7.'},
+ {tag:'Water treatment', title:'Clear water, unclear answer', text:'A technician adds a base to an acidic water sample. The water looks just as clear as it did before.', prompt:'How should they check whether the sample reached its target?', sort:'ph', why:'A calibrated pH meter can check the target. Clear water can be acidic, neutral or alkaline. Reaching a pH target does not show that water is safe to drink.'},
+ {tag:'Antacid test', title:'No fizz means no reaction?', text:'A magnesium hydroxide antacid produces no visible bubbles in a model of stomach acid. Ari says that means it didn’t react.', prompt:'What is the best response to Ari’s claim?', sort:'limit', why:'Acid and a metal hydroxide can form salt and water without producing a gas. No fizz is not evidence of no reaction. A pH change could show that acidity decreased.'},
+ {tag:'Baking', title:'Bubbles in the batter', text:'A classroom model combines baking soda (sodium hydrogencarbonate) with an acidic ingredient. Bubbles form and pupils collect a sample.', prompt:'What evidence would identify the gas?', sort:'gas', why:'A positive limewater test supports carbon dioxide. In baking, carbon dioxide bubbles can help a batter rise. The bubbles do not tell you the final pH.'},
+ {tag:'Water treatment', title:'The exact number?', text:'An indicator looks green after a base was added to an acidic sample. Sam says, “That proves the pH is exactly 7.00.”', prompt:'How should you respond to that conclusion?', sort:'limit', why:'Universal indicator gives an approximate pH. Green may be consistent with about neutral, but it cannot prove a value to two decimal places.'},
+ {tag:'Antacid test', title:'Which tablet changed more?', text:'Two equal samples of model stomach acid are tested. Both tablets fizz, but one makes more visible foam.', prompt:'What measurement best compares which sample became less acidic?', sort:'ph', why:'Compare the final pH with the starting pH in each sample. Visible foam does not measure acidity, and more foam does not automatically mean a larger pH change.'},
+ {tag:'Household chemistry', title:'Does the fizz prove it?', text:'A class sees bubbles when vinegar touches a crust of limescale. A student says, “The bubbles prove the mixture is now exactly neutral.”', prompt:'What can you conclude from the bubbles alone?', sort:'limit', why:'Bubbles show a gas is being released, not that the pH is 7. Limescale commonly contains calcium carbonate, which can release CO₂ with acid. Check pH separately.'}
+];
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('[data-sort]')];
+let order=cases.slice(), i=0, score=0, answered=false;
+function show(focus=false){
+ const c=order[i];
+ answered=false;
+ $('step').textContent='Case '+(i+1)+' of '+order.length;
+ $('score').textContent=score+' correct';
+ $('progress').max=order.length;$('progress').value=i;
+ $('chip').textContent=c.tag;
+ $('title').textContent=c.title;
+ $('scenario').textContent=c.text;
+ $('prompt').textContent=c.prompt;
+ $('feedback').replaceChildren();$('feedback').className='';
+ $('case').hidden=false;$('choices').hidden=false;
+ buttons.forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false');});
+ $('next').hidden=true;$('replay').hidden=true;$('extension').hidden=true;
+ if(focus)$('title').focus();
+}
+function sort(choice){
+ if(answered)return;
+ answered=true;
+ const c=order[i], good=choice===c.sort;
+ if(good)score++;
+ $('score').textContent=score+' correct';
+ $('progress').value=i+1;
+ const headline=document.createElement('strong'), help=document.createElement('p');
+ headline.textContent=good?'Correct: '+labels[c.sort]:'Best category: '+labels[c.sort];
+ help.textContent=c.why;
+ $('feedback').className=good?'good':'fix';
+ $('feedback').replaceChildren(headline,help);
+ $('next').textContent=i+1===order.length?'See your result':'Next case';
+ $('next').hidden=false;
+ $('next').focus();
+ buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(b.dataset.sort===choice));});
+}
+function finish(){
+ $('step').textContent='Sort complete';
+ $('chip').textContent='Results';
+ $('title').textContent=score+' / '+order.length+' sorted correctly';
+ $('scenario').textContent='Keep gas identity, changes in acidity and the limits of a claim separate. Each needs its own evidence.';
+ $('prompt').textContent='';
+ $('feedback').replaceChildren();$('feedback').className='';
+ $('choices').hidden=true;$('next').hidden=true;$('replay').hidden=false;$('extension').hidden=false;
+ $('title').focus();
+}
+buttons.forEach(b=>b.addEventListener('click',()=>sort(b.dataset.sort)));
+$('next').addEventListener('click',()=>{if(!answered||$('next').hidden)return;if(++i<order.length)show(true);else finish();});
+$('replay').addEventListener('click',()=>{
+ order=cases.slice();
+ for(let j=order.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]];}
+ i=score=0;
+ $('extension').querySelector('details').open=false;
+ show(true);
+});
+show();
+</script>
+</body>
+</html>
